@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#020a14;color:#dff6ff;font-family:sans-serif;text-align:center}
+body{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+h1{margin:0;color:#35d0ff;letter-spacing:.3em;font-weight:300}
+svg{width:82vw;max-width:360px;fill:none;stroke:#35d0ff;stroke-width:2}
+.ring{transform-origin:100px 100px;animation:spin 14s linear infinite;stroke-dasharray:90 30 20 30}
+.eye{fill:#9ff0ff;transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+#mouth{fill:#35d0ff;transform-origin:center;transform-box:fill-box;transform:scaleY(.15)}
+.speaking #mouth{animation:talk .28s infinite alternate}
+.listening .ring{animation-duration:2s;stroke:#7dffb2}
+p{margin:0 24px;min-height:1.4em}
+#heard{opacity:.6}
+button{width:88px;height:88px;border-radius:50%;border:2px solid #35d0ff;background:#06243a;color:#fff;font-size:18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+</style></head><body>
+<h1>JARVIS</h1>
+<svg viewBox="0 0 200 200">
+<circle class="ring" cx="100" cy="100" r="95"/>
+<path d="M100 30C62 30 52 60 55 92C58 135 80 170 100 170S142 135 145 92C148 60 138 30 100 30Z"/>
+<path opacity=".35" d="M55 92L100 65L145 92M100 30V65L75 100L100 125L125 100L100 65M70 145L100 125L130 145"/>
+<ellipse class="eye" cx="78" cy="90" rx="11" ry="5"/>
+<ellipse class="eye" cx="122" cy="90" rx="11" ry="5"/>
+<rect id="mouth" x="84" y="135" width="32" height="14" rx="7"/>
+</svg>
+<p id="heard"></p>
+<p id="reply">बटन दबाकर बोलिए</p>
+<button onclick="Android.listen()">बोलें</button>
+<script>
+function setState(s){document.body.className=s}
+function showHeard(t){document.getElementById('heard').textContent=t}
+function showReply(t){document.getElementById('reply').textContent=t}
+</script>
+</body></html>
